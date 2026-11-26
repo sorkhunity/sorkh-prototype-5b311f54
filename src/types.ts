@@ -1,47 +1,21 @@
-export type UserPersona = {
+export type MaterialCategory = 'flooring' | 'wall_covering' | 'lighting' | 'furniture' | 'decor';
+
+export type DesignStyle = 'modern_warm' | 'minimalist' | 'classic_persian' | 'scandinavian';
+
+export interface UserPersona {
   id: string;
   name: string;
-  title: string;
+  role: string;
   avatar: string;
-  propertyType: string;
-  areaSqm: number;
-  location: string;
-};
+  budgetStyle: string;
+  description: string;
+}
 
-export type MaterialCategory = 'flooring' | 'wall_covering' | 'lighting' | 'furniture' | 'decor';
-export type RoomType = 'living_room' | 'master_bedroom' | 'kitchen' | 'bathroom' | 'studio' | 'office';
-export type StyleType = 'modern_warm' | 'minimalist' | 'classic_persian' | 'scandinavian' | 'industrial';
-
-export const CATEGORY_LABELS: Record<MaterialCategory, string> = {
-  flooring: 'کف‌پوش و سرامیک',
-  wall_covering: 'دیوارپوش و کاغذ',
-  lighting: 'روشنایی و لوستر',
-  furniture: 'مبلمان و دکور',
-  decor: 'تزئینات و فرش'
-};
-
-export const ROOM_LABELS: Record<RoomType, string> = {
-  living_room: 'نشیمن و پذیرایی',
-  master_bedroom: 'اتاق خواب مستر',
-  kitchen: 'آشپزخانه لوکس',
-  bathroom: 'سرویس و حمام',
-  studio: 'استودیو کار',
-  office: 'دفتر کار خانگی'
-};
-
-export const STYLE_LABELS: Record<StyleType, string> = {
-  modern_warm: 'مدرن گرم',
-  minimalist: 'مینیمال خلوت',
-  classic_persian: 'کلاسیک ایرانی',
-  scandinavian: 'اسکاندیناوی',
-  industrial: 'صنعتی مدرن'
-};
-
-export type MaterialItem = {
+export interface MaterialItem {
   id: string;
   name: string;
   category: MaterialCategory;
-  style: StyleType;
+  style: DesignStyle;
   pricePerUnit: number;
   priceToman: number;
   unit: string;
@@ -50,32 +24,60 @@ export type MaterialItem = {
   ecoFriendly: boolean;
   durabilityScore: number;
   description: string;
-};
+}
 
-export type ProjectItem = {
-  id: string;
-  materialId: string;
-  materialName: string;
+export interface CartItem {
+  material: MaterialItem;
   quantity: number;
-  priceToman: number;
-  status: 'pending' | 'approved' | 'ordered';
-};
+}
 
-export type ProjectModel = {
+export interface RoomDesign {
+  id: string;
+  name: string;
+  dimensions: string;
+  style: string;
+  selectedMaterials: string[];
+  budget: number;
+}
+
+export interface ProjectModel {
   id: string;
   personaId: string;
   title: string;
-  room: RoomType;
-  totalBudget: number;
+  clientName: string;
+  propertyType: string;
+  areaSqm: number;
+  stylePreference: string;
+  budgetTotal: number;
   spentBudget: number;
-  status: 'active' | 'planning' | 'completed';
-  familyMembers: string[];
-  conflictScore: number;
-  aiRecommendation: string;
-  items: ProjectItem[];
+  status: 'draft' | 'designing' | 'budgeting' | 'ready' | 'active';
+  notes: string;
+  rooms: RoomDesign[];
+  familyMembers?: string[];
+  conflictScore?: number;
+  aiRecommendation?: string;
+  created_at?: string;
+}
+
+export const ROOM_LABELS: Record<string, string> = {
+  living_room: 'پذیرایی و نشیمن',
+  kitchen: 'آشپزخانه',
+  bedroom: 'اتاق خواب مستر',
+  bathroom: 'حمام و سرویس',
+  balcony: 'بالکن و تراس'
 };
 
-export type CartItem = {
-  material: MaterialItem;
-  quantity: number;
+export const STYLE_LABELS: Record<DesignStyle, string> = {
+  modern_warm: 'مدرن گرم (چوب و بافت طبیعی)',
+  minimalist: 'مینیمال روشن و خلوت',
+  classic_persian: 'کلاسیک ایرانی معاصر',
+  scandinavian: 'اسکاندیناوی و دلباز'
+};
+
+export const CATEGORY_LABELS: Record<MaterialCategory, string> = {
+  flooring: 'کف‌پوش و سرامیک',
+  wall_covering: 'دیوارپوش و کاغذدیواری',
+  lighting: 'نورپردازی و لوستر',
+  furniture: 'مبلمان و چوب',
+  decor: 'لوازم دکوری و گیاهان'
 };
