@@ -3,26 +3,28 @@ import { Material, MaterialCategory, ROOM_LABELS } from '../types';
 import { ShoppingBag, Check, Search, Filter } from 'lucide-react';
 
 interface MaterialsSectionProps {
-  materials: Material[];
+  materials?: Material[];
   onAddToCart: (material: Material) => void;
 }
 
-export const MaterialsSection: React.FC<MaterialsSectionProps> = ({ materials, onAddToCart }) => {
+export const MaterialsSection: React.FC<MaterialsSectionProps> = ({ materials = [], onAddToCart }) => {
   const [selectedCategory, setSelectedCategory] = useState<MaterialCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
 
+  const safeMaterials = Array.isArray(materials) ? materials : [];
+
   const categories: { key: MaterialCategory | 'all'; label: string }[] = [
     { key: 'all', label: 'همه مصالح' },
-    { key: 'wood', label: 'چوب و ترموود' },
-    { key: 'stone', label: 'سنگ و سرامیک' },
-    { key: 'fabric', label: 'پارچه و پرده' },
-    { key: 'paint', label: 'رنگ و پوشش' },
+    { key: 'stone_ceramic', label: 'سنگ و سرامیک' },
+    { key: 'wood_parquet', label: 'چوب و پارکت' },
+    { key: 'faucets', label: 'شیرآلات' },
+    { key: 'paint_coating', label: 'رنگ و پوشش' },
     { key: 'lighting', label: 'نورپردازی' },
-    { key: 'hardware', label: 'یراق‌آلات' }
+    { key: 'furniture_decor', label: 'مبلمان و دکور' }
   ];
 
-  const filteredMaterials = materials.filter(item => {
+  const filteredMaterials = safeMaterials.filter(item => {
     const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           item.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -53,7 +55,7 @@ export const MaterialsSection: React.FC<MaterialsSectionProps> = ({ materials, o
             <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C6D53]" />
             <input
               type="text"
-              placeholder="جستجوی متریال (مثلا ترموود، کناف...)"
+              placeholder="جستجوی متریال (مثلا ترموود، سنگ...)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pr-10 pl-4 py-2.5 rounded-xl border bg-white text-sm focus:outline-none focus:ring-2"
@@ -84,76 +86,74 @@ export const MaterialsSection: React.FC<MaterialsSectionProps> = ({ materials, o
         </div>
       </div>
 
-      {filteredMaterials.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-2xl border border-[#8C6D53]/20 shadow-sm">
-          <p className="text-lg font-medium" style={{ color: '#2C221E' }}>موردی با این مشخصات یافت نشد.</p>
-          <button
-            onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-            className="mt-4 px-4 py-2 rounded-xl text-sm font-medium text-[#E6D5C3] bg-[#8C6D53]"
-          >
-            مشاهده همه مصالح
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredMaterials.map((item) => {
-            const isAdded = addedIds[item.id];
-            return (
-              <div
-                key={item.id}
-                className="group rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-all duration-300 flex flex-col border border-[#8C6D53]/20"
-              >
-                <div className="relative h-52 overflow-hidden bg-[#E6D5C3]/30">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold shadow" style={{ color: '#2C221E' }}>
-                    {item.brand}
-                  </div>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold mb-1" style={{ color: '#2C221E' }}>{item.name}</h3>
-                    <p className="text-sm line-clamp-2" style={{ color: '#8C6D53' }}>{item.description}</p>
-                  </div>
-
-                  <div className="space-y-4 pt-2 border-t" style={{ borderColor: 'rgba(140, 109, 83, 0.2)' }}>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-[#E6D5C3]/50 text-[#2C221E]">
-                        مناسب: {ROOM_LABELS[item.roomSuitability] || item.roomSuitability}
-                      </span>
-                      <span className="text-base font-bold" style={{ color: '#2C221E' }}>
-                        {(item.price ?? 0).toLocaleString('fa-IR')} تومان
-                      </span>
-                    </div>
-
-                    <button
-                      onClick={() => handleAdd(item)}
-                      disabled={isAdded}
-                      className={`w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-sm ${
-                        isAdded ? 'bg-green-700 text-white' : 'bg-[#8C6D53] text-[#E6D5C3] hover:bg-[#8C6D53]/90'
-                      }`}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          <span>به سبد اضافه شد</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag className="w-4 h-4" />
-                          <span>افزودن به سبد خرید متریال</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+      {/* Materials Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {filteredMaterials.map(item => {
+          const isAdded = addedIds[item.id];
+          return (
+            <div
+              key={item.id}
+              className="bg-white rounded-3xl overflow-hidden shadow-lg border border-[#8C6D53]/20 flex flex-col justify-between hover:shadow-xl transition-all"
+            >
+              <div className="relative h-56 overflow-hidden bg-[#E6D5C3]/30">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-4 right-4 bg-[#2C221E]/80 backdrop-blur-md text-[#E6D5C3] px-3 py-1 rounded-full text-xs font-semibold">
+                  {item.unit}
                 </div>
               </div>
-            );
-          })}
+
+              <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <h3 className="text-xl font-bold" style={{ color: '#2C221E' }}>
+                    {item.name}
+                  </h3>
+                  <p className="text-sm text-[#2C221E]/70 line-clamp-2">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#8C6D53]/10 flex items-center justify-between">
+                  <div>
+                    <span className="text-xs text-[#8C6D53] block">قیمت واحد</span>
+                    <span className="text-base font-extrabold" style={{ color: '#2C221E' }}>
+                      {(item.price ?? 0).toLocaleString('fa-IR')} <span className="text-xs font-normal">تومان</span>
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => handleAdd(item)}
+                    className={`px-4 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 transition-all shadow-md ${
+                      isAdded 
+                        ? 'bg-green-700 text-white' 
+                        : 'bg-[#2C221E] text-[#E6D5C3] hover:bg-[#8C6D53]'
+                    }`}
+                  >
+                    {isAdded ? (
+                      <>
+                        <Check className="w-4 h-4" />
+                        <span>اضافه شد</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingBag className="w-4 h-4" />
+                        <span>افزودن نمونه</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {filteredMaterials.length === 0 && (
+        <div className="text-center py-12 text-[#8C6D53]">
+          متریالی با این مشخصات یافت نشد.
         </div>
       )}
     </section>

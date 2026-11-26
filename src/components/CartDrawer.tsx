@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { ShoppingBag, X, Check, Trash2, ArrowRight } from 'lucide-react';
 import { Material } from '../types';
-import { X, Trash2, ShoppingBag, ArrowRight, CheckCircle } from 'lucide-react';
 
-interface CartItem {
-  material: Material;
+export interface CartItem extends Material {
   quantity: number;
 }
 
@@ -11,8 +10,8 @@ interface CartDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   cart: CartItem[];
-  onUpdateQuantity: (materialId: string, qty: number) => void;
-  onRemoveItem: (materialId: string) => void;
+  onUpdateQuantity: (id: string, qty: number) => void;
+  onRemoveItem: (id: string) => void;
   onClearCart: () => void;
 }
 
@@ -26,147 +25,245 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 }) => {
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Keyboard accessibility and focus management
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  const totalPrice = cart.reduce((sum, item) => sum + item.material.price * item.quantity, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  const handleCheckout = () => {
-    setIsCheckingOut(true);
+  const handleCheckoutSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !phone) return;
+    setIsSubmitting(true);
     setTimeout(() => {
-      setIsCheckingOut(false);
+      setIsSubmitting(false);
       setSuccess(true);
+      onClearCart();
       setTimeout(() => {
         setSuccess(false);
-        onClearCart();
+        setIsCheckingOut(false);
         onClose();
       }, 2500);
-    }, 1500);
+    }, 1000);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 overflow-hidden">
       <div 
-        className="w-full max-w-md h-full bg-[#E6D5C3] shadow-2xl flex flex-col border-s border-[#8C6D53]/30"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="p-5 border-b border-[#8C6D53]/20 flex items-center justify-between bg-white/40">
-          <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-[#8C6D53]" />
-            <h2 className="font-bold text-lg" style={{ color: '#2C221E' }}>سبد متریال و نمونه‌ها</h2>
-            <span className="bg-[#8C6D53] text-[#E6D5C3] text-xs px-2 py-0.5 rounded-full font-bold">
-              {cart.reduce((acc, i) => acc + i.quantity, 0)}
-            </span>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-full hover:bg-[#8C6D53]/20 text-[#2C221E] transition-colors"
-            aria-label="بستن"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+        className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
-        {/* Content */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
-          {success ? (
-            <div className="h-full flex flex-col items-center justify-center text-center space-y-3 py-12">
-              <div className="w-16 h-16 rounded-full bg-green-700/20 text-green-800 flex items-center justify-center">
-                <CheckCircle className="w-10 h-10" />
+      <div className="absolute inset-y-0 end-0 max-w-full flex ps-10">
+        <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+          {/* Header */}
+          <div className="p-6 bg-[#E6D5C3]/40 border-b border-[#8C6D53]/20 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#8C6D53] text-[#E6D5C3] flex items-center justify-center font-bold">
+                <ShoppingBag className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold" style={{ color: '#2C221E' }}>سفارش شما با موفقیت ثبت شد</h3>
-              <p className="text-sm text-[#2C221E]/80 max-w-xs">
-                کارشناسان طراحی آرامش‌بخش به زودی جهت ارسال نمونه‌ها و هماهنگی با شما تماس خواهند گرفت.
-              </p>
-            </div>
-          ) : cart.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center space-y-3 py-12">
-              <div className="w-16 h-16 rounded-full bg-[#8C6D53]/10 text-[#8C6D53] flex items-center justify-center">
-                <ShoppingBag className="w-8 h-8" />
+              <div>
+                <h2 className="text-lg font-bold text-[#2C221E]">سبد سفارش مصالح</h2>
+                <p className="text-xs text-[#8C6D53]">{cart.length} آیتم انتخاب شده</p>
               </div>
-              <h3 className="text-lg font-bold" style={{ color: '#2C221E' }}>سبد شما خالی است</h3>
-              <p className="text-sm text-[#2C221E]/70 max-w-xs">
-                از بخش مصالح و متریال‌ها، نمونه‌های مورد علاقه خود را برای مشاوره یا سفارش اضافه کنید.
-              </p>
             </div>
-          ) : (
-            <div className="space-y-3">
-              {cart.map((item) => (
-                <div
-                  key={item.material.id}
-                  className="bg-white p-3 rounded-2xl shadow-sm border border-[#8C6D53]/20 flex items-center gap-3"
-                >
-                  <img
-                    src={item.material.image}
-                    alt={item.material.name}
-                    className="w-16 h-16 rounded-xl object-cover flex-shrink-0"
+            <button
+              onClick={onClose}
+              className="p-2 rounded-xl text-[#2C221E] hover:bg-[#8C6D53]/10 transition-colors"
+              aria-label="بستن سبد"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Body */}
+          <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            {success ? (
+              <div className="py-16 text-center space-y-4">
+                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                  <Check className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold text-[#2C221E]">سفارش شما با موفقیت ثبت شد!</h3>
+                <p className="text-sm text-[#8C6D53] max-w-xs mx-auto">
+                  کارشناسان ما جهت هماهنگی ارسال و مشاوره نهایی به زودی با شما تماس خواهند گرفت.
+                </p>
+              </div>
+            ) : isCheckingOut ? (
+              <form onSubmit={handleCheckoutSubmit} className="space-y-4">
+                <div className="flex items-center justify-between mb-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsCheckingOut(false)}
+                    className="text-xs text-[#8C6D53] flex items-center gap-1 hover:underline"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" /> بازگشت به سبد خرید
+                  </button>
+                  <h3 className="text-sm font-bold text-[#2C221E]">اطلاعات ارسال</h3>
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="customer-name" className="block text-xs font-semibold text-[#2C221E]">
+                    نام و نام خانوادگی <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="customer-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="مثال: سارا محمدی"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8C6D53]/30 text-sm focus:outline-none focus:ring-2 focus:ring-[#8C6D53]"
                   />
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-sm truncate" style={{ color: '#2C221E' }}>
-                      {item.material.name}
-                    </h4>
-                    <span className="text-xs text-[#8C6D53] block">
-                      {(item.material.price ?? 0).toLocaleString('fa-IR')} تومان / {item.material.unit}
-                    </span>
-                    <div className="flex items-center gap-2 mt-2">
-                      <div className="flex items-center border border-[#8C6D53]/30 rounded-lg overflow-hidden">
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="customer-phone" className="block text-xs font-semibold text-[#2C221E]">
+                    شماره تماس همراه <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="customer-phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="مثال: 09123456789"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8C6D53]/30 text-sm focus:outline-none focus:ring-2 focus:ring-[#8C6D53]"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="customer-address" className="block text-xs font-semibold text-[#2C221E]">
+                    آدرس محل پروژه <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    id="customer-address"
+                    required
+                    rows={3}
+                    maxLength={250}
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="شهر، خیابان، پلاک..."
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8C6D53]/30 text-sm focus:outline-none focus:ring-2 focus:ring-[#8C6D53] resize-none"
+                  />
+                  <div className="text-end text-[10px] text-[#8C6D53]">{address.length}/250 کاراکتر</div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full mt-6 py-3 rounded-xl bg-[#8C6D53] text-[#E6D5C3] font-semibold text-sm hover:bg-[#2C221E] transition-colors disabled:opacity-70 flex items-center justify-center gap-2"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      در حال ثبت نهایی سفارش...
+                    </>
+                  ) : (
+                    'تایید و ثبت نهایی سفارش'
+                  )}
+                </button>
+              </form>
+            ) : cart.length === 0 ? (
+              <div className="py-20 text-center space-y-4">
+                <ShoppingBag className="w-16 h-16 mx-auto text-[#8C6D53]/30" />
+                <p className="text-sm text-[#8C6D53]">سبد سفارش شما خالی است.</p>
+                <button
+                  onClick={onClose}
+                  className="px-5 py-2 rounded-xl border border-[#8C6D53] text-[#8C6D53] text-xs font-semibold hover:bg-[#8C6D53]/10 transition-colors"
+                >
+                  مشاهده مصالح و متریال
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {cart.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center gap-4 p-3 rounded-2xl bg-[#E6D5C3]/20 border border-[#8C6D53]/10"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="w-16 h-16 rounded-xl object-cover"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg';
+                      }}
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-sm font-bold text-[#2C221E] truncate">{item.name}</h4>
+                      <p className="text-xs text-[#8C6D53]">
+                        {(item.price * item.quantity).toLocaleString('fa-IR')} تومان
+                      </p>
+                      <div className="flex items-center gap-2 mt-2">
                         <button
-                          onClick={() => onUpdateQuantity(item.material.id, item.quantity - 1)}
-                          className="px-2 py-0.5 bg-[#E6D5C3]/50 hover:bg-[#E6D5C3] text-[#2C221E] font-bold text-sm"
+                          onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
+                          className="w-6 h-6 rounded-lg bg-white border border-[#8C6D53]/30 text-xs font-bold flex items-center justify-center text-[#2C221E]"
                         >
                           -
                         </button>
-                        <span className="px-3 text-xs font-semibold text-[#2C221E]">
-                          {item.quantity}
-                        </span>
+                        <span className="text-xs font-semibold text-[#2C221E]">{item.quantity} {item.unit}</span>
                         <button
-                          onClick={() => onUpdateQuantity(item.material.id, item.quantity + 1)}
-                          className="px-2 py-0.5 bg-[#E6D5C3]/50 hover:bg-[#E6D5C3] text-[#2C221E] font-bold text-sm"
+                          onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
+                          className="w-6 h-6 rounded-lg bg-white border border-[#8C6D53]/30 text-xs font-bold flex items-center justify-center text-[#2C221E]"
                         >
                           +
                         </button>
                       </div>
-                      <button
-                        onClick={() => onRemoveItem(item.material.id)}
-                        className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
-                        title="حذف"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
                     </div>
+                    <button
+                      onClick={() => onRemoveItem(item.id)}
+                      className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                      aria-label="حذف آیتم"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Footer total & checkout button */}
+          {!success && !isCheckingOut && cart.length > 0 && (
+            <div className="p-6 bg-[#E6D5C3]/30 border-t border-[#8C6D53]/20 space-y-4">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-[#8C6D53]">مجموع کل مبلغ:</span>
+                <span className="font-bold text-lg text-[#2C221E]">
+                  {(totalPrice ?? 0).toLocaleString('fa-IR')} تومان
+                </span>
+              </div>
+              <button
+                onClick={() => setIsCheckingOut(true)}
+                className="w-full py-3.5 rounded-2xl bg-[#8C6D53] text-[#E6D5C3] font-bold text-sm hover:bg-[#2C221E] transition-colors shadow-lg flex items-center justify-center gap-2"
+              >
+                ادامه ثبت سفارش مصالح
+              </button>
             </div>
           )}
         </div>
-
-        {/* Footer */}
-        {cart.length > 0 && !success && (
-          <div className="p-5 border-t border-[#8C6D53]/20 bg-white/40 space-y-4">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-[#2C221E]/80">مجموع تخمینی:</span>
-              <span className="font-bold text-lg" style={{ color: '#2C221E' }}>
-                {(totalPrice ?? 0).toLocaleString('fa-IR')} تومان
-              </span>
-            </div>
-            <button
-              onClick={handleCheckout}
-              disabled={isCheckingOut}
-              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-[#8C6D53] text-[#E6D5C3] hover:bg-[#8C6D53]/90 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
-            >
-              {isCheckingOut ? (
-                <div className="w-5 h-5 border-2 border-[#E6D5C3] border-t-transparent rounded-full animate-spin" />
-              ) : (
-                <>
-                  <span>ثبت سفارش و درخواست نمونه</span>
-                  <ArrowRight className="w-4 h-4 rotate-180" />
-                </>
-              )}
-            </button>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-export type MaterialCategory = 'stone_ceramic' | 'wood_parquet' | 'faucets' | 'paint_coating' | 'lighting' | 'furniture_decor';
+export type MaterialCategory = 'stone_ceramic' | 'wood_parquet' | 'faucets' | 'paint_coating' | 'lighting' | 'furniture_decor' | 'wood' | 'stone' | 'fabric' | 'paint' | 'hardware';
 
 export interface Material {
   id: string;
@@ -10,16 +10,17 @@ export interface Material {
   description: string;
   inStock: boolean;
   rating: number;
+  brand?: string;
 }
 
 export interface Project {
   id: string;
   title: string;
-  style: 'modern_organic' | 'warm_minimal' | 'classic_nature' | 'nordic_wood';
+  style: 'modern_organic' | 'warm_minimal' | 'classic_nature' | 'nordic_wood' | string;
   location: string;
   year: string;
   area: string; // e.g. "۱۸۰ متر مربع"
-  roomType: 'living' | 'kitchen' | 'bedroom' | 'bathroom' | 'balcony';
+  roomType: 'living' | 'kitchen' | 'bedroom' | 'bathroom' | 'balcony' | string;
   image: string;
   gallery: string[];
   description: string;
@@ -27,15 +28,22 @@ export interface Project {
   client: string;
   features: string[];
   materialsUsed: string[];
+  roomSuitability?: string;
+  rooms?: string[];
 }
 
-export const MATERIAL_CATEGORY_LABELS: Record<MaterialCategory, string> = {
+export const MATERIAL_CATEGORY_LABELS: Record<string, string> = {
   stone_ceramic: 'سنگ و سرامیک',
   wood_parquet: 'چوب و پارکت',
   faucets: 'شیرآلات',
   paint_coating: 'رنگ و پوشش',
   lighting: 'نورپردازی',
   furniture_decor: 'مبلمان و دکور',
+  wood: 'چوب و ترموود',
+  stone: 'سنگ و سرامیک',
+  fabric: 'پارچه و پرده',
+  paint: 'رنگ و پوشش',
+  hardware: 'یراق‌آلات',
 };
 
 export const PROJECT_STYLE_LABELS: Record<string, string> = {
