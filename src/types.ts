@@ -1,13 +1,31 @@
-export type RoomType = 'living_room' | 'kitchen' | 'bedroom' | 'office';
-export type StyleType = 'modern_warm' | 'minimalist' | 'classic_persian' | 'scandinavian' | 'bohemian';
-export type CategoryType = 'flooring' | 'wall_covering' | 'lighting' | 'furniture' | 'decor';
-export type BudgetPriorityType = 'aesthetic' | 'durability' | 'comfort';
-export type ProjectStatusType = 'active' | 'review' | 'completed';
+export type UserPersona = {
+  id: string;
+  name: string;
+  title: string;
+  avatar: string;
+  propertyType: string;
+  areaSqm: number;
+  location: string;
+};
+
+export type MaterialCategory = 'flooring' | 'wall_covering' | 'lighting' | 'furniture' | 'decor';
+export type RoomType = 'living_room' | 'master_bedroom' | 'kitchen' | 'bathroom' | 'studio' | 'office';
+export type StyleType = 'modern_warm' | 'minimalist' | 'classic_persian' | 'scandinavian' | 'industrial';
+
+export const CATEGORY_LABELS: Record<MaterialCategory, string> = {
+  flooring: 'کف‌پوش و سرامیک',
+  wall_covering: 'دیوارپوش و کاغذ',
+  lighting: 'روشنایی و لوستر',
+  furniture: 'مبلمان و دکور',
+  decor: 'تزئینات و فرش'
+};
 
 export const ROOM_LABELS: Record<RoomType, string> = {
   living_room: 'نشیمن و پذیرایی',
-  kitchen: 'آشپزخانه مدرن',
-  bedroom: 'اتاق خواب',
+  master_bedroom: 'اتاق خواب مستر',
+  kitchen: 'آشپزخانه لوکس',
+  bathroom: 'سرویس و حمام',
+  studio: 'استودیو کار',
   office: 'دفتر کار خانگی'
 };
 
@@ -16,53 +34,13 @@ export const STYLE_LABELS: Record<StyleType, string> = {
   minimalist: 'مینیمال خلوت',
   classic_persian: 'کلاسیک ایرانی',
   scandinavian: 'اسکاندیناوی',
-  bohemian: 'بوهمین هنری'
+  industrial: 'صنعتی مدرن'
 };
 
-export const CATEGORY_LABELS: Record<CategoryType, string> = {
-  flooring: 'کف‌پوش و سرامیک',
-  wall_covering: 'دیوارپوش و کاغذ',
-  lighting: 'روشنایی و لوستر',
-  furniture: 'مبلمان و صندلی',
-  decor: 'لوازم دکوری و فرش'
-};
-
-export const PRIORITY_LABELS: Record<BudgetPriorityType, string> = {
-  aesthetic: 'زیبایی بصری',
-  durability: 'دوام و کیفیت',
-  comfort: 'راحتی و ارگونومی'
-};
-
-export const STATUS_LABELS: Record<ProjectStatusType, string> = {
-  active: 'در حال طراحی',
-  review: 'آماده بازبینی',
-  completed: 'تکمیل شده'
-};
-
-export interface FamilyMember {
+export type MaterialItem = {
   id: string;
   name: string;
-  role: string;
-  avatar: string;
-  preferredStyle: StyleType;
-  budgetPriority: BudgetPriorityType;
-  selectedLikes: string[];
-}
-
-export interface UserPersona {
-  id: string;
-  name: string;
-  title: string;
-  avatar: string;
-  propertyType: string;
-  areaSqm: number;
-  location: string;
-}
-
-export interface MaterialItem {
-  id: string;
-  name: string;
-  category: CategoryType;
+  category: MaterialCategory;
   style: StyleType;
   pricePerUnit: number;
   priceToman: number;
@@ -72,30 +50,32 @@ export interface MaterialItem {
   ecoFriendly: boolean;
   durabilityScore: number;
   description: string;
-}
+};
 
-export interface ProjectModel {
+export type ProjectItem = {
+  id: string;
+  materialId: string;
+  materialName: string;
+  quantity: number;
+  priceToman: number;
+  status: 'pending' | 'approved' | 'ordered';
+};
+
+export type ProjectModel = {
   id: string;
   personaId: string;
   title: string;
   room: RoomType;
   totalBudget: number;
   spentBudget: number;
-  status: ProjectStatusType;
-  familyMembers: FamilyMember[];
-  items: MaterialItem[];
+  status: 'active' | 'planning' | 'completed';
+  familyMembers: string[];
   conflictScore: number;
   aiRecommendation: string;
-}
+  items: ProjectItem[];
+};
 
-export interface CartItem {
+export type CartItem = {
   material: MaterialItem;
   quantity: number;
-}
-
-export interface AiChatMessage {
-  id: string;
-  sender: 'user' | 'ai';
-  text: string;
-  timestamp: string;
-}
+};

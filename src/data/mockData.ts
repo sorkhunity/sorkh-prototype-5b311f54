@@ -66,110 +66,82 @@ export const mockMaterials: MaterialItem[] = [
     style: 'classic_persian',
     pricePerUnit: 950000,
     priceToman: 950000,
-    unit: 'رول',
+    unit: 'رول ۱۰ متری',
     image: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
     rating: 4.6,
     ecoFriendly: true,
     durabilityScore: 85,
-    description: 'کاغذ دیواری قابل شستشو با طرح دامسک کلاسیک ایرانی و لطافت مخمل.'
+    description: 'قابل شستشو با طرح سنتی اصیل الهام‌گرفته از معماری ایرانی.'
   },
   {
     id: 'mat_4',
-    name: 'پنل چوبی آکوستیک دکوراتیو',
-    category: 'wall_covering',
-    style: 'scandinavian',
-    pricePerUnit: 1800000,
-    priceToman: 1800000,
-    unit: 'پنل',
-    image: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg',
-    rating: 4.8,
-    ecoFriendly: true,
-    durabilityScore: 90,
-    description: 'پنل‌های اسلت چوبی روی نمد جاذب صدا، مناسب برای دیوار پشت تلویزیون.'
-  },
-  {
-    id: 'mat_5',
-    name: 'لوستر مدرن حلقه‌ای برنجی',
+    name: 'لوستر خطی مدرن برنجی',
     category: 'lighting',
     style: 'modern_warm',
     pricePerUnit: 6400000,
     priceToman: 6400000,
     unit: 'عدد',
-    image: '/__l5e/assets-v1/223c68d9-64db-4c3c-a572-34b853d2ec54/prototype-commerce.jpg',
+    image: '/__l5e/assets-v1/68ceadfc-b580-4f18-8679-0088dddd218c/prototype-travel.jpg',
     rating: 4.9,
     ecoFriendly: true,
     durabilityScore: 95,
-    description: 'نورپردازی LED با قابلیت تنظیم دمای رنگ و بدنه آلومینیومی آبکاری شده.'
+    description: 'نورپردازی گرم با قابلیت تنظیم شدت و دما از طریق ریموت.'
+  },
+  {
+    id: 'mat_5',
+    name: 'مبل راحتی مدولار ال',
+    category: 'furniture',
+    style: 'scandinavian',
+    pricePerUnit: 34000000,
+    priceToman: 34000000,
+    unit: 'ست کامل',
+    image: '/__l5e/assets-v1/39a51904-644f-4f9c-ac36-a30b8805e1e0/prototype-fitness.jpg',
+    rating: 4.8,
+    ecoFriendly: true,
+    durabilityScore: 90,
+    description: 'پارچه ضد لک با فوم سرد طبی و اسکلت چوب راش.'
   },
   {
     id: 'mat_6',
+    name: 'فرش دستباف گونه مدرن',
+    category: 'decor',
+    style: 'minimalist',
+    pricePerUnit: 12500000,
+    priceToman: 12500000,
+    unit: 'تخته (۶ متری)',
+    image: '/__l5e/assets-v1/ee055612-0d60-456e-b148-d6c54a724bcf/prototype-food.jpg',
+    rating: 4.9,
+    ecoFriendly: true,
+    durabilityScore: 96,
+    description: 'بافت ۱۲۰۰ شانه با الیاف اکریلیک هیت ست شده ضد حساسیت.'
+  },
+  {
+    id: 'mat_7',
+    name: 'پنل چوبی آکوستیک دیواری',
+    category: 'wall_covering',
+    style: 'industrial',
+    pricePerUnit: 1850000,
+    priceToman: 1850000,
+    unit: 'پنل ۲ متری',
+    image: '/__l5e/assets-v1/d020c4ee-6d67-45a9-9b78-5888ba632b03/prototype-gaming.jpg',
+    rating: 4.7,
+    ecoFriendly: true,
+    durabilityScore: 94,
+    description: 'عایق صدا و حرارت با ظاهر چوب طبیعی برای اتاق‌های نشیمن و کار.'
+  },
+  {
+    id: 'mat_8',
     name: 'آویز سقفی بتنی مینیمال',
     category: 'lighting',
-    style: 'minimalist',
-    pricePerUnit: 1250000,
-    priceToman: 1250000,
+    style: 'industrial',
+    pricePerUnit: 1100000,
+    priceToman: 1100000,
     unit: 'عدد',
     image: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg',
     rating: 4.5,
     ecoFriendly: true,
     durabilityScore: 99,
-    description: 'طراحی صنعتی دست‌ساز با بتن سبک و کابل کنفی باکیفیت.'
-  },
-  {
-    id: 'mat_7',
-    name: 'مبل ال راحتی پارچه‌ای کتان',
-    category: 'furniture',
-    style: 'scandinavian',
-    pricePerUnit: 34500000,
-    priceToman: 34500000,
-    unit: 'ست',
-    image: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg',
-    rating: 4.9,
-    ecoFriendly: true,
-    durabilityScore: 91,
-    description: 'اسکلت چوب روس، فوم سرد اسفنجی با پارچه‌های ضد لک قابل شستشو.'
-  },
-  {
-    id: 'mat_8',
-    name: 'میز ناهارخوری چوب راش',
-    category: 'furniture',
-    style: 'modern_warm',
-    pricePerUnit: 18500000,
-    priceToman: 18500000,
-    unit: 'عدد',
-    image: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg',
-    rating: 4.8,
-    ecoFriendly: true,
-    durabilityScore: 96,
-    description: 'چوب طبیعی راش گرجستان با اتصالات صنعتی مقاوم و رنگ پلی‌استر مات.'
-  },
-  {
-    id: 'mat_9',
-    name: 'فرش دستباف گونه مدرن',
-    category: 'decor',
-    style: 'bohemian',
-    pricePerUnit: 12000000,
-    priceToman: 12000000,
-    unit: 'تخته',
-    image: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
-    rating: 4.7,
-    ecoFriendly: true,
-    durabilityScore: 94,
-    description: 'الیاف پشم طبیعی با نقوش هندسی الهام‌گرفته از دستبافته‌های عشایری.'
-  },
-  {
-    id: 'mat_10',
-    name: 'گلدان سرامیکی دست‌ساز بزرگ',
-    category: 'decor',
-    style: 'minimalist',
-    pricePerUnit: 2400000,
-    priceToman: 2400000,
-    unit: 'عدد',
-    image: '/__l5e/assets-v1/73aaeffc-03f6-4dd8-b652-a097efe0b551/prototype-healthcare.jpg',
-    rating: 4.6,
-    ecoFriendly: true,
-    durabilityScore: 88,
-    description: 'سرامیک پخته شده در کوره با لعاب مات طوسی و طراحی ارگانیک.'
+    description: 'طراحی صنعتی دست‌ساز مناسب برای اپن آشپزخانه و میز ناهارخوری.'
   }
 ];
 
@@ -177,47 +149,47 @@ export const mockProjects: ProjectModel[] = [
   {
     id: 'proj_1',
     personaId: 'per_1',
-    title: 'طراحی نشیمن گرم خانواده ونک',
+    title: 'بازسازی کامل نشیمن و آشپزخانه ونک',
     room: 'living_room',
-    totalBudget: 85000000,
-    spentBudget: 59500000,
+    totalBudget: 120000000,
+    spentBudget: 48500000,
     status: 'active',
-    familyMembers: [
-      { id: 'fm_1', name: 'سارا', role: 'طراح داخلی', avatar: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg', preferredStyle: 'modern_warm', budgetPriority: 'aesthetic', selectedLikes: ['چوب طبیعی', 'نور گرم'] },
-      { id: 'fm_2', name: 'علی', role: 'معمار', avatar: '/__l5e/assets-v1/73aaeffc-03f6-4dd8-b652-a097efe0b551/prototype-healthcare.jpg', preferredStyle: 'minimalist', budgetPriority: 'durability', selectedLikes: ['خطوط ساده', 'بتن'] }
-    ],
-    items: [mockMaterials[0], mockMaterials[4], mockMaterials[6]],
-    conflictScore: 18,
-    aiRecommendation: 'ترکیب پارکت بلوط با مبلمان اسکاندیناوی اختلاف سلیقه بین چوب طبیعی و خطوط مینیمال را به بهترین شکل حل کرده است.'
+    familyMembers: ['سارا (طراح)', 'علی (مهندس)'],
+    conflictScore: 12,
+    aiRecommendation: 'با توجه به سلیقه مشترک شما در سبک مدرن گرم، استفاده از پارکت چوبی بلوط با نورپردازی خطی گرم بهترین همخوانی را دارد.',
+    items: [
+      { id: 'pi_1', materialId: 'mat_1', materialName: 'پارکت چوبی بلوط طبیعی', quantity: 25, priceToman: 2850000, status: 'approved' },
+      { id: 'pi_2', materialId: 'mat_4', materialName: 'لوستر خطی مدرن برنجی', quantity: 2, priceToman: 6400000, status: 'pending' }
+    ]
   },
   {
     id: 'proj_2',
     personaId: 'per_2',
-    title: 'پنتهاوس الهیه - سالن پذیرایی لوکس',
-    room: 'living_room',
-    totalBudget: 150000000,
-    spentBudget: 112000000,
-    status: 'review',
-    familyMembers: [
-      { id: 'fm_3', name: 'سهیلا', role: 'متخصص پزشکی', avatar: '/__l5e/assets-v1/73aaeffc-03f6-4dd8-b652-a097efe0b551/prototype-healthcare.jpg', preferredStyle: 'classic_persian', budgetPriority: 'aesthetic', selectedLikes: ['سنگ مرمر', 'لوستر برنجی'] }
-    ],
-    items: [mockMaterials[1], mockMaterials[2], mockMaterials[4]],
+    title: 'پنتهاوس لوکس الهیه',
+    room: 'master_bedroom',
+    totalBudget: 250000000,
+    spentBudget: 92000000,
+    status: 'active',
+    familyMembers: ['دکتر مهدوی'],
     conflictScore: 5,
-    aiRecommendation: 'استفاده از سرامیک کالاکاتا و کاغذ دیواری مخملی فضای بسیار مجللی با تم ایرانی ایجاد کرده است.'
+    aiRecommendation: 'ترکیب سنگ مرمر سفید کالاکاتا با مبلمان اسکاندیناوی جلوه ای بسیار باشکوه ایجاد میکند.',
+    items: [
+      { id: 'pi_3', materialId: 'mat_2', materialName: 'سرامیک طرح سنگ مرمر کالاکاتا', quantity: 40, priceToman: 1450000, status: 'approved' }
+    ]
   },
   {
     id: 'proj_3',
     personaId: 'per_3',
-    title: 'استودیو مینیمال سعادت‌آباد',
-    room: 'office',
-    totalBudget: 50000000,
-    spentBudget: 38500000,
-    status: 'active',
-    familyMembers: [
-      { id: 'fm_4', name: 'آرش', role: 'برنامه‌نویس', avatar: '/__l5e/assets-v1/223c68d9-64db-4c3c-a572-34b853d2ec54/prototype-commerce.jpg', preferredStyle: 'minimalist', budgetPriority: 'comfort', selectedLikes: ['بتن', 'نور خطی'] }
-    ],
-    items: [mockMaterials[1], mockMaterials[5], mockMaterials[9]],
-    conflictScore: 10,
-    aiRecommendation: 'تمرکز بر اقلام کاربردی و مینیمال تمرکز را در محیط کار خانگی به حداکثر می‌رساند.'
+    title: 'استودیوی مینیمال سعادت‌آباد',
+    room: 'studio',
+    totalBudget: 80000000,
+    spentBudget: 34000000,
+    status: 'planning',
+    familyMembers: ['آرش'],
+    conflictScore: 0,
+    aiRecommendation: 'استفاده از پنل های آکوستیک و نور خطی مینیمال تمرکز کاری را افزایش میدهد.',
+    items: [
+      { id: 'pi_4', materialId: 'mat_7', materialName: 'پنل چوبی آکوستیک دیواری', quantity: 10, priceToman: 1850000, status: 'pending' }
+    ]
   }
 ];
