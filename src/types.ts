@@ -1,83 +1,66 @@
-export type MaterialCategory = 'flooring' | 'wall_covering' | 'lighting' | 'furniture' | 'decor';
+export type MaterialCategory = 'stone_ceramic' | 'wood_parquet' | 'faucets' | 'paint_coating' | 'lighting' | 'furniture_decor';
 
-export type DesignStyle = 'modern_warm' | 'minimalist' | 'classic_persian' | 'scandinavian';
-
-export interface UserPersona {
-  id: string;
-  name: string;
-  role: string;
-  avatar: string;
-  budgetStyle: string;
-  description: string;
-}
-
-export interface MaterialItem {
+export interface Material {
   id: string;
   name: string;
   category: MaterialCategory;
-  style: DesignStyle;
-  pricePerUnit: number;
-  priceToman: number;
+  price: number; // Toman
   unit: string;
   image: string;
-  rating: number;
-  ecoFriendly: boolean;
-  durabilityScore: number;
   description: string;
+  inStock: boolean;
+  rating: number;
 }
 
-export interface CartItem {
-  material: MaterialItem;
-  quantity: number;
-}
-
-export interface RoomDesign {
+export interface Project {
   id: string;
-  name: string;
-  dimensions: string;
-  style: string;
-  selectedMaterials: string[];
-  budget: number;
-}
-
-export interface ProjectModel {
-  id: string;
-  personaId: string;
   title: string;
-  clientName: string;
-  propertyType: string;
-  areaSqm: number;
-  stylePreference: string;
-  budgetTotal: number;
-  spentBudget: number;
-  status: 'draft' | 'designing' | 'budgeting' | 'ready' | 'active';
-  notes: string;
-  rooms: RoomDesign[];
-  familyMembers?: string[];
-  conflictScore?: number;
-  aiRecommendation?: string;
-  created_at?: string;
+  style: 'modern_organic' | 'warm_minimal' | 'classic_nature' | 'nordic_wood';
+  location: string;
+  year: string;
+  area: string; // e.g. "۱۸۰ متر مربع"
+  roomType: 'living' | 'kitchen' | 'bedroom' | 'bathroom' | 'balcony';
+  image: string;
+  gallery: string[];
+  description: string;
+  fullDescription: string;
+  client: string;
+  features: string[];
+  materialsUsed: string[];
 }
+
+export const MATERIAL_CATEGORY_LABELS: Record<MaterialCategory, string> = {
+  stone_ceramic: 'سنگ و سرامیک',
+  wood_parquet: 'چوب و پارکت',
+  faucets: 'شیرآلات',
+  paint_coating: 'رنگ و پوشش',
+  lighting: 'نورپردازی',
+  furniture_decor: 'مبلمان و دکور',
+};
+
+export const PROJECT_STYLE_LABELS: Record<string, string> = {
+  modern_organic: 'مدرن ارگانیک',
+  warm_minimal: 'مینیمال گرم',
+  classic_nature: 'کلاسیک طبیعی',
+  nordic_wood: 'اسکاندیناوی چوبی',
+};
 
 export const ROOM_LABELS: Record<string, string> = {
-  living_room: 'پذیرایی و نشیمن',
-  kitchen: 'آشپزخانه',
-  bedroom: 'اتاق خواب مستر',
-  bathroom: 'حمام و سرویس',
-  balcony: 'بالکن و تراس'
+  living: 'نشیمن و پذیرایی',
+  kitchen: 'آشپزخانه مدرن',
+  bedroom: 'اتاق خواب اصلی',
+  bathroom: 'سرویس و حمام',
+  balcony: 'تراس و فضای باز',
 };
 
-export const STYLE_LABELS: Record<DesignStyle, string> = {
-  modern_warm: 'مدرن گرم (چوب و بافت طبیعی)',
-  minimalist: 'مینیمال روشن و خلوت',
-  classic_persian: 'کلاسیک ایرانی معاصر',
-  scandinavian: 'اسکاندیناوی و دلباز'
-};
-
-export const CATEGORY_LABELS: Record<MaterialCategory, string> = {
-  flooring: 'کف‌پوش و سرامیک',
-  wall_covering: 'دیوارپوش و کاغذدیواری',
-  lighting: 'نورپردازی و لوستر',
-  furniture: 'مبلمان و چوب',
-  decor: 'لوازم دکوری و گیاهان'
-};
+export function normalizePersian(str: string): string {
+  if (!str) return '';
+  return str
+    .toLowerCase()
+    .replace(/ي/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/ۀ/g, 'ه')
+    .replace(/ة/g, 'ه')
+    .replace(/آ/g, 'ا')
+    .trim();
+}
